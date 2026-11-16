@@ -17,7 +17,7 @@
 ?>
 <!DOCTYPE html PUBLIC '-//W3C//DTD XHTML 1.0 Strict//EN' 'http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd'>
 <html xmlns='http://www.w3.org/1999/xhtml' xml:lang='en'>
-
+	
 	<head>
 		<meta http-equiv="Content-Type" content="text/html;charset=utf-8"/>
 		<meta http-equiv="refresh" content="1200"/>
@@ -25,13 +25,9 @@
 		<link rel="icon" href="http://198.199.72.243/images/infoicon.jpg"/>
 		<title>David's Information</title>
 	</head>
-
 	<body>
-
 		<h1>David's Information</h1>
-
 		<div id="wrapper">
-
 		<?php
 			function display_xml_error($error)
 			{
@@ -404,7 +400,12 @@
 				"WBC.AX" => "Westpac",
 				"WES.AX" => "Wesfarmers"
 			];
-			$us_symbols = ["TSLA", "AMZN", "MSFT", "NVDA"];
+			// Yahoo Finance uses BRK-B for Berkshire Hathaway Class B.
+			// The website displays the conventional ticker BRK.B.
+			$us_symbols = ["TSLA", "AMZN", "MSFT", "NVDA",
+				"AAPL", "GOOGL", "SPCX", "AVGO", "META", "LLY",
+				"BRK-B", "WMT", "JPM", "MU"];
+			$us_display_symbols = ["BRK-B" => "BRK.B"];
 			$stock_quotes = GetStockQuotes(array_merge($asx_symbols, $us_symbols));
 			$asx_quotes = $stock_quotes;			
 			
@@ -480,13 +481,9 @@
 			$lean_hog = get_commodity_price("lean-hog", "https://markets.businessinsider.com/commodities/lean-hog-price", "//*[@class='price-section__current-value']");
 			$lean_hog_out = number_format(floatval($lean_hog), 2, '.', '');
 
-			// US share prices from the same quote source as ASX shares.
-			$tsla_out = isset($stock_quotes['TSLA']['price']) ? number_format($stock_quotes['TSLA']['price'], 2, '.', '') : 'n/a';
-			$amzn_out = isset($stock_quotes['AMZN']['price']) ? number_format($stock_quotes['AMZN']['price'], 2, '.', '') : 'n/a';
-			$msft_out = isset($stock_quotes['MSFT']['price']) ? number_format($stock_quotes['MSFT']['price'], 2, '.', '') : 'n/a';
-			$nvda_out = isset($stock_quotes['NVDA']['price']) ? number_format($stock_quotes['NVDA']['price'], 2, '.', '') : 'n/a';
+			// US share prices are displayed from $stock_quotes in the Shares panel.
 
-			echo('			<div id="outer1">' . PHP_EOL);
+			echo('	<div id="outer1">' . PHP_EOL);
 
 			// Timezones
 			$time = date("H:i");
@@ -554,34 +551,34 @@
 			echo('					</h2>' . PHP_EOL);
 
 			// BTC
-			echo('<span class="crypto">BTC:</span>' . PHP_EOL);
-			echo('<span class="cryptod">' . number_format(floatval($aud_bitcoin), 2, '.', '') . $crypto_padding . '</span>' . PHP_EOL);
-			echo('<br/>' . PHP_EOL);
+			echo('                    <span class="crypto">BTC:</span>' . PHP_EOL);
+			echo('                    <span class="cryptod">' . number_format(floatval($aud_bitcoin), 2, '.', '') . $crypto_padding . '</span>' . PHP_EOL);
+			echo('                    <br/>' . PHP_EOL);
 
 			// DASH
-			echo('<span class="crypto">DASH:</span>' . PHP_EOL);
-			echo('<span class="cryptod">' . number_format(floatval($aud_dash), 2, '.', '') . $crypto_padding . '</span>' . PHP_EOL);
-			echo('<br/>' . PHP_EOL);
+			echo('                    <span class="crypto">DASH:</span>' . PHP_EOL);
+			echo('                    <span class="cryptod">' . number_format(floatval($aud_dash), 2, '.', '') . $crypto_padding . '</span>' . PHP_EOL);
+			echo('                    <br/>' . PHP_EOL);
 
 			// ETH
-			echo('<span class="crypto">ETH:</span>' . PHP_EOL);
-			echo('<span class="cryptod">' . number_format(floatval($aud_ethereum), 2, '.', '') . $crypto_padding . '</span>' . PHP_EOL);
-			echo('<br/>' . PHP_EOL);
+			echo('                    <span class="crypto">ETH:</span>' . PHP_EOL);
+			echo('                    <span class="cryptod">' . number_format(floatval($aud_ethereum), 2, '.', '') . $crypto_padding . '</span>' . PHP_EOL);
+			echo('                    <br/>' . PHP_EOL);
 
 			// BCHSV
-			echo('<span class="crypto">BCHSV:</span>' . PHP_EOL);
-			echo('<span class="cryptod">' . number_format(floatval($aud_bchsv), 2, '.', '') . $crypto_padding . '</span>' . PHP_EOL);
-			echo('<br/>' . PHP_EOL);
+			echo('                    <span class="crypto">BCHSV:</span>' . PHP_EOL);
+			echo('                    <span class="cryptod">' . number_format(floatval($aud_bchsv), 2, '.', '') . $crypto_padding . '</span>' . PHP_EOL);
+			echo('                    <br/>' . PHP_EOL);
 			
 			// Solana
-			echo('<span class="crypto">Solana:</span>' . PHP_EOL);
-			echo('<span class="cryptod">' . number_format(floatval($aud_solana), 2, '.', '') . $crypto_padding . '</span>' . PHP_EOL);
-			echo('<br/>' . PHP_EOL);
+			echo('                    <span class="crypto">Solana:</span>' . PHP_EOL);
+			echo('                    <span class="cryptod">' . number_format(floatval($aud_solana), 2, '.', '') . $crypto_padding . '</span>' . PHP_EOL);
+			echo('                    <br/>' . PHP_EOL);
 			
 			// Monero
-			echo('<span class="crypto">Monero:</span>' . PHP_EOL);
-			echo('<span class="cryptod">' . number_format(floatval($aud_monero), 2, '.', '') . $crypto_padding . '</span>' . PHP_EOL);
-			echo('<br/>' . PHP_EOL);
+			echo('                    <span class="crypto">Monero:</span>' . PHP_EOL);
+			echo('                    <span class="cryptod">' . number_format(floatval($aud_monero), 2, '.', '') . $crypto_padding . '</span>' . PHP_EOL);
+			echo('                    <br/>' . PHP_EOL);
 
 			echo('				</div><!-- end box1 -->' . PHP_EOL);
 			echo('			</div><!-- end outer2 -->' . PHP_EOL);
@@ -598,7 +595,7 @@
 			echo('					<br/>' . PHP_EOL);
 
 			echo('					<span class="precious1">Gold:</span>'  . PHP_EOL);
-			echo('                  <span class="precious2">' . number_format(floatval($gold_aud_out), 2, '.', '') . '</span>' . PHP_EOL);
+			echo('					<span class="precious2">' . number_format(floatval($gold_aud_out), 2, '.', '') . '</span>' . PHP_EOL);
 
 			echo('					<span class="precious3">$AUD/troy ounce</span>'  . PHP_EOL);
 			echo('					<br/>' . PHP_EOL);
@@ -672,23 +669,20 @@
 			echo('			<div id="outer5">' . PHP_EOL);
 			echo('				<div class="box1">' . PHP_EOL);
 			echo('					<h2>Shares</h2>' . PHP_EOL);
-			echo('					<span class="stock_label">TSLA:</span>' . PHP_EOL);
-			echo('					<span class="currency_data">' . $tsla_out . '</span>' . PHP_EOL);
-			echo('					<span class="currency_label">$US</span>' . PHP_EOL);
-			echo('					<br/>' . PHP_EOL);
-			echo('					<span class="stock_label">AMZN:</span>' . PHP_EOL);
-			echo('					<span class="currency_data">' . $amzn_out . '</span>' . PHP_EOL);
-			echo('					<span class="currency_label">$US</span>' . PHP_EOL);
-			echo('					<br/>' . PHP_EOL);
-			echo('					<span class="stock_label">MSFT:</span>' . PHP_EOL);
-			echo('					<span class="currency_data">' . $msft_out . '</span>' . PHP_EOL);
-			echo('					<span class="currency_label">$US</span>' . PHP_EOL);
-			echo('					<br/>' . PHP_EOL);
-			echo('					<span class="stock_label">NVDA:</span>' . PHP_EOL);
-			echo('					<span class="currency_data">' . $nvda_out . '</span>' . PHP_EOL);
-			echo('					<span class="currency_label">$US</span>' . PHP_EOL);
-			echo('					<br/>' . PHP_EOL);
-			
+			echo('                    <h3 style="margin:8px 0 4px 0; font-size:14px;">US ($USD)</h3>' . PHP_EOL);
+			foreach ($us_symbols as $sym)
+			{
+				$q = $stock_quotes[$sym] ?? null;
+				$label = $us_display_symbols[$sym] ?? $sym;
+				$price = (is_array($q) && isset($q['price']) && $q['price'] !== null)
+					? number_format((float)$q['price'], 2) : 'n/a';
+
+				echo('                    <span class="stock_label">' . htmlspecialchars($label) . ':</span>' . PHP_EOL);
+				echo('                    <span class="currency_data">' . $price . '</span>' . PHP_EOL);
+				echo('                    <span class="currency_label">$US</span>' . PHP_EOL);
+				echo('                    <br/>' . PHP_EOL);
+			}
+
 			// --- ASX quotes (AUD) ---
 			echo('					<br/>' . PHP_EOL);
 			echo('					<h3 style="margin:8px 0 4px 0; font-size: 14px;">ASX ($AUD)</h3>' . PHP_EOL);
@@ -704,17 +698,19 @@
 				echo('					<span class="currency_label">$AU</span>' . PHP_EOL);
 				echo('					<br/>' . PHP_EOL);
 			}
-echo('				</div>' . PHP_EOL);
+			echo('				</div>' . PHP_EOL);
 			echo('			</div><!-- end //outer5 -->' . PHP_EOL);
 			echo('			<div id="footer">' . PHP_EOL);
-			echo('			<div class="box2">' . PHP_EOL);
-			echo('				<div class="footer2">' . PHP_EOL);			
-			echo('		  		  <a href="http://jigsaw.w3.org/css-validator/check/referer"><img style="border:0;width:89px;height:31px" src="http://jigsaw.w3.org/css-validator/images/vcss" alt="Valid CSS!" /></a>' . PHP_EOL);
-			echo('	  	   		  <a href="http://validator.w3.org/check?uri=referer"><img src="http://www.w3.org/Icons/valid-xhtml10" alt="Valid XHTML 1.0 Strict" height="31" width="89" /></a>' . PHP_EOL);			
-			echo('				</div>' . PHP_EOL);
-			echo('			</div>' . PHP_EOL);
-			echo('		</div>' . PHP_EOL);			
+			echo('			    <div class="box2">' . PHP_EOL);
+			echo('				    <div class="footer2">' . PHP_EOL);			
+			echo('		  		        <a href="http://jigsaw.w3.org/css-validator/check/referer"><img style="border:0;width:89px;height:31px" src="http://jigsaw.w3.org/css-validator/images/vcss" alt="Valid CSS!" /></a>' . PHP_EOL);
+			echo('	  	   		        <a href="http://validator.w3.org/check?uri=referer"><img src="http://www.w3.org/Icons/valid-xhtml10" alt="Valid XHTML 1.0 Strict" height="31" width="89" /></a>' . PHP_EOL);			
+			echo('				    </div>' . PHP_EOL); // footer2
+			echo('			    </div>' . PHP_EOL);     // box2
+			echo('		    </div>' . PHP_EOL);			// footer
 		?>
 		</div> <!-- end //wrapper -->
+		
 	</body>
+	
 </html>

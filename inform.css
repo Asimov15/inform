@@ -27,7 +27,7 @@
 	width: 23%;
 }
 
-#outer1, #outer2, #outer3, #outer4
+#outer1, #outer2, #outer3, #outer4, #outer5
 {
 	padding-bottom: 32767px; 
 	margin-bottom: -32767px;	
@@ -41,14 +41,17 @@
 
 div.box1
 {
-	height: 500px;
-	padding: 20px;
+	height: 600px;
+	padding-right: 20px;
+	padding-left: 20px;
+	padding-bottom: 5px;
+	padding-top: 5px;
 	border-style: groove;
 }
 
 div.box2
 {
-	height: 100px;
+	height: 80px;
 	padding: 20px;
 	border-style: groove;
 }
@@ -105,7 +108,7 @@ h1
 {
 	text-align: center;
 	margin: 0px;
-	padding-top: 30px;
+	padding-top: 5px;
 	padding-bottom: 5px;
 	margin-left: auto;
 	margin-right: auto;
@@ -350,4 +353,23 @@ input
 {
 	float: left;
 	font-size: 25px;
+}
+
+/* The Shares panel now holds 14 US stocks and 7 ASX stocks. */
+#outer5 .box1 {
+    height: auto;
+    min-height: 600px;
+}
+#outer5 .stock_label {
+    width: 49%;
+    font-size: 16px;
+}
+#outer5 .currency_data {
+    width: 28%;
+    padding-left: 0;
+    font-size: 16px;
+}
+#outer5 .currency_label {
+    width: 16%;
+    font-size: 15px;
 }
