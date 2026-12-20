@@ -446,41 +446,26 @@
 			$diadata_monero = json_decode($json, TRUE);
 			$usd_monero     = $diadata_monero["Price"];
 			$aud_monero   = $usd_monero / $usdaud;			
-			
-			// Precious Metals
-	
-			// Gold
-			$gold = get_commodity_price("gold", "https://markets.businessinsider.com/commodities/gold-price", "//*[@class='price-section__current-value']");
-			$gold_aud = $gold / $usdaud;
-			$gold_aud_out = number_format(floatval($gold_aud), 2, '.', '');
-			
-			// silver
-			$silver = get_commodity_price("silver", "https://markets.businessinsider.com/commodities/silver-price", "//*[@class='price-section__current-value']");
-			$silver_aud = $silver / $usdaud;
-			$silver_aud_out = number_format(floatval($silver_aud), 2, '.', '');
-			
-			// Paladium
-			$paladium = get_commodity_price("paladium", "https://markets.businessinsider.com/commodities/palladium-price", "//*[@class='price-section__current-value']");
-			$paladium_aud = $paladium / $usdaud;
-			$paladium_aud_out = number_format(floatval($paladium_aud), 2, '.', '');
 
-			// Platinum
-			$platinum = get_commodity_price("platinum", "https://markets.businessinsider.com/commodities/platinum-price", "//*[@class='price-section__current-value']");
-			$platinum_aud = $platinum / $usdaud;
-			$platinum_aud_out = number_format(floatval($platinum_aud), 2, '.', '');
+			// Commodities
+			require_once __DIR__ . '/commodities.php';
 
-			// Brent Crude
-			$brent_usd = get_commodity_price("brent", "https://markets.businessinsider.com/commodities/oil-price", "//*[@class='price-section__current-value']");
-			$brent_out = number_format(floatval($brent_usd), 2, '.', '');
+			$gold_aud_out     = GetMetalPrice('XAU');
+			$silver_aud_out   = GetMetalPrice('XAG');
+			$paladium_aud_out = GetMetalPrice('XPD');
+			$platinum_aud_out = GetMetalPrice('XPT');
 
-			// Ethanol
-			$ethanol_usd = get_commodity_price("ethanol", "https://markets.businessinsider.com/commodities/ethanol-price", "//*[@class='price-section__current-value']");
-			$ethanol_out = number_format(floatval($ethanol_usd), 2, '.', '');
+			// Pending replacement data sources
+			$brent = GetBrentPrice();
 
-			// Lean Hog
-			$lean_hog = get_commodity_price("lean-hog", "https://markets.businessinsider.com/commodities/lean-hog-price", "//*[@class='price-section__current-value']");
-			$lean_hog_out = number_format(floatval($lean_hog), 2, '.', '');
+			$brent_out = $brent !== null
+				? number_format($brent['price'], 2, '.', '')
+				  . (!empty($brent['stale']) ? '*' : '')
+				: 'N/A';
 
+			$brent_date = $brent['date'] ?? '';
+			$ethanol_out  = 'N/A';
+			$lean_hog_out = 'N/A';
 			// US share prices are displayed from $stock_quotes in the Shares panel.
 
 			echo('	<div id="outer1">' . PHP_EOL);
@@ -586,7 +571,7 @@
 			// Precious Metals
 			echo('			<div id="outer3">' . PHP_EOL);
 			echo('				<div class="box1">' . PHP_EOL);
-			echo('				<h2>Comodities</h2>' . PHP_EOL);
+			echo('				<h2>Commodities</h2>' . PHP_EOL);
 			echo('					');
 			echo('				' . PHP_EOL);
 			echo('					<span class="pmhead1">Commodity</span>'  . PHP_EOL);
@@ -595,7 +580,7 @@
 			echo('					<br/>' . PHP_EOL);
 
 			echo('					<span class="precious1">Gold:</span>'  . PHP_EOL);
-			echo('					<span class="precious2">' . number_format(floatval($gold_aud_out), 2, '.', '') . '</span>' . PHP_EOL);
+			echo('					<span class="precious2">' . $gold_aud_out. '</span>' . PHP_EOL);
 
 			echo('					<span class="precious3">$AUD/troy ounce</span>'  . PHP_EOL);
 			echo('					<br/>' . PHP_EOL);
@@ -605,7 +590,7 @@
 			echo('					<span class="precious3">$AUD/troy ounce</span>'  . PHP_EOL);
 			echo('					<br/>' . PHP_EOL);
 
-			echo('					<span class="precious1">Paladium:</span>'  . PHP_EOL);
+			echo('					<span class="precious1">Palladium:</span>'  . PHP_EOL);
 			echo('					<span class="precious2">' . $paladium_aud_out . '</span>' . PHP_EOL);
 			echo('					<span class="precious3">$AUD/troy ounce</span>'  . PHP_EOL);
 			echo('					<br/>' . PHP_EOL);
